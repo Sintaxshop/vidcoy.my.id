@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanya Untukmu</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Preview untuk Twitter/X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hanya Untukmu">
+  <meta name="twitter:description" content="Klik untuk lihat.">
+  <meta name="twitter:image" content="https://i.sixma.cloud/image/IytY09v8nC.jpg"> <!-- GANTI -->
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 12px;
+      border: 3px solid #ccc;
+      border-top-color: #000000;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+
+  <script type="module">
+    const PRIMARY  = "https://s.shopee.co.id/AAJaVybeXk";
+    const FALLBACK = "https://s.shopee.co.id/907d7sHqvo";
+
+    let left = false;
+    addEventListener("pagehide", () => (left = true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) left = true; // misalnya aplikasi Shopee terbuka
+    });
+
+    location.replace(PRIMARY);
+
+    // Fallback hanya jalan kalau redirect pertama gagal
+    setTimeout(() => {
+      if (!left) location.replace(FALLBACK);
+    }, 2500);
+  </script>
+</head>
+<body>
+  <main>
+    <div class="spinner" role="status" aria-label="Memuat"></div>
+    <p>Membuka</p>
+    <p><a href="https://s.shopee.co.id/AAJaW2LfZr">Klik di sini jika tidak otomatis</a></p>
+  </main>
+</body>
+</html>
